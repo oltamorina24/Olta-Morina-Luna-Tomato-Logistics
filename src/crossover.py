@@ -1,10 +1,4 @@
-"""
-Kryqezim optimal (optimal recombination) i disa zgjidhjeve te matching-ut.
-Merr bashkimin e skajeve te zgjedhura nga disa zgjidhje "prind" dhe gjen me CP-SAT
-kombinimin me te mire te mundshem brenda ketij bashkimi. Femija eshte gjithmone >= prindi me i mire.
 
-  python src/crossover.py data/matching-ii.txt out.json --problem matching-ii p1.json p2.json ...
-"""
 import argparse
 import json
 import os

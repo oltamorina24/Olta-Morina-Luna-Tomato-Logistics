@@ -1,10 +1,4 @@
-"""
-Ndertim i gjere i transfereve me ndihmen e Diellit: per çdo orbite E nderto disa
-alternativa (me disa orbita L te ndryshme), qe matching-u final te kete me shume zgjedhje.
-Çiftet zgjidhen nga disa zgjidhje te "zhurmshme" te modelit (vleresime +/- 3%).
 
-  python src/broad_build.py --cache data/traj_cache.pkl --workers 4 --solutions 6 --max-builds 500
-"""
 import argparse
 import json
 import math

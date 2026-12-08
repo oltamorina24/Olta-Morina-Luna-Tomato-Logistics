@@ -1,6 +1,4 @@
-# Kodi ZYRTAR i vleresimit (UDP) per "Trajectory Matching", siç e dha ESA.
-# Ndryshime te vetme: (1) nese pykep mungon, perdoret _pk_shim.py (ic2par + konstante);
-# (2) rruga e te dhenave eshte ../data/ dhe klasa ltl() ka rruge te paracaktuar.
+
 import os
 import sys
 import numpy  as np

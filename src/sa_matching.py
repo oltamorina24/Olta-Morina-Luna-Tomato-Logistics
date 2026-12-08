@@ -1,15 +1,4 @@
-"""
-Simulated Annealing (SA) per Matching I / II, me levizje "ejection chain":
-  1. zgjidh rastesisht nje transfer t qe s'eshte ne zgjidhje
-  2. shto t dhe hiq transferet qe bien ndesh me te (max 3)
-  3. riparim greedy: per elementet (e, l, d) qe u liruan, shto transferin me te mire
-     qe perdor vetem elemente te lira
-  4. prano ndryshimin sipas kriterit te Metropolis (temperatura ulet gradualisht)
-Shkruar me numba (shume i shpejte). Zakonisht e kalon CP-SAT ne te njejten kohe.
 
-  python src/sa_matching.py data/matching-i.txt submissions/matching-i.json --problem matching-i --minutes 10
-  python src/sa_matching.py data/matching-ii.txt submissions/matching-ii.json --problem matching-ii --minutes 20 --warm submissions/matching-ii.json
-"""
 import argparse
 import json
 import math

@@ -1,12 +1,4 @@
-"""
-"Saktesimi" i nje transferi me te NJEJTIN integrator si kodi zyrtar (heyoka, tol=1e-16).
 
-Per transferet e gjata (me ndihmen e Diellit) gabimet e vogla te integrimit rriten shume,
-prandaj DV1 dhe DV2 rillogariten duke perdorur propagimin zyrtar:
-  - Newton mbi DV1 qe ne fund te T2: |r| = r_target dhe inklinimi = i_L
-  - DV2 analitik nga gjendja perfundimtare
-Keshtu vleresuesi zyrtar e riprodhon trajektoren saktesisht.
-"""
 import math
 import os
 import sys

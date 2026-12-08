@@ -1,23 +1,4 @@
-"""
-SPOC-4 Luna Tomato Logistics - Matching I / Matching II (Beginner)
 
-Problemi: max-weight 3-dimensional matching.
-  T = lista e transfereve (e, l, d, w)
-  Zgjedh x_i in {0,1} ashtu qe çdo e, çdo l dhe çdo d perdoret me se shumti 1 here,
-  dhe maksimizo sum(w_i * x_i).
-
-Metoda:
-  1. Greedy (rendit transferet sipas peshes) -> zgjidhje fillestare e shpejte.
-  2. OR-Tools CP-SAT (programim me kufizime, me LNS te brendshem), i nisur nga greedy.
-     Ky eshte modeli ILP: max sum w_i x_i,  AtMostOne per çdo e, l, d.
-  3. (opsionale) --solver highs: i njejti ILP me HiGHS (me i dobet ketu).
-  Programi shfaq edhe KUFIRIN E SIPERM (asnje zgjidhje s'mund ta kaloje).
-
-Perdorimi:
-  python src/matching.py data/matching-i.txt  submissions/matching-i.json  --problem matching-i  --time-limit 600
-  python src/matching.py data/matching-ii.txt submissions/matching-ii.json --problem matching-ii --time-limit 1200
-  (sa me shume kohe, aq me mire; mund ta rinisesh me --warm submissions/matching-i.json)
-"""
 import argparse
 import json
 import time
@@ -39,7 +20,7 @@ def load_instance(path):
 
 
 def evaluate(x, e, l, d, w):
-    """Vleresuesi lokal: kthen peshen totale, ose 0 nese zgjidhja eshte e pavlefshme."""
+    
     x = np.asarray(x).astype(int)
     if x.shape[0] != w.shape[0] or not np.isin(x, [0, 1]).all():
         return 0.0, "gjatesi ose vlera te gabuara"

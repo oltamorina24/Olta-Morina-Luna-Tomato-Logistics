@@ -1,13 +1,4 @@
-"""
-Transfere me energji te ulet me FLYBY te Henes ne fillim (Lunar Gravity Assist + Dielli).
 
-Ideja: DV0 si te transferi direkt (apogje ~ distanca e Henes), anija kalon prane Henes pas ~4-5 diteve,
-flyby-i e hedh drejt rajonit ~1-1.5 milion km, Dielli e ngre perigjeun dhe anija kthehet te Hena
-me energji te ulet. Krahasuar me kemben WSB pa flyby, DV0 eshte ~60-90 m/s me i vogel.
-
-Parametrat jane te njejte me wsb.py: (raan, argp, t0, apo), vetem apo ~ 1.0-1.3 (ne vend te 3.5).
-  python src/flyby.py --ids 54 --out data/flyby_legs.json
-"""
 import argparse
 import json
 import math

@@ -1,10 +1,4 @@
-"""
-Hapi 1 i Trajectory Matching: per çdo orbite te Tokes E llogarit "kemben e nisjes"
-(RAAN, madhesia e DV0, koha e mberritjes, v_inf te Hena). Ruhet ne data/legs.json.
 
-  python src/legs.py --workers 4
-Kohezgjatja: ~10-30 min (varet nga CPU). Rezultati ruhet, s'ka nevoje te perseritet.
-"""
 import argparse
 import json
 import os

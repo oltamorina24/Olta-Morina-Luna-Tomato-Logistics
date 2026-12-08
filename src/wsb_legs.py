@@ -1,11 +1,4 @@
-"""
-Kembet me energji te ulet (te ndihmuara nga Dielli) per te gjitha orbitat E, me "continuation":
-orbitat E renditen sipas inklinimit; zgjidhja e nje orbite perdoret si pike nisjeje
-(Nelder-Mead) per orbiten tjeter. Lista ndahet ne N pjese (nje per çdo CPU); fillimi i
-çdo pjese gjendet me kerkim ne rrjete.
 
-  python src/wsb_legs.py --workers 4        -> data/wsb_legs.json
-"""
 import argparse
 import json
 import math
@@ -78,8 +71,7 @@ def chain(args):
 
 
 def redo(args):
-    """Kalimi i dyte: per kembet me energji te larte (en > 0.05): (1) provo si pike nisjeje
-    kembet e mira te orbitave me inklinim te ngjashem; (2) nese s'mjafton, kerkim ne rrjete."""
+   
     ids, earth, out_path = args[:3]
     good = args[3] if len(args) > 3 else {}
     res = {int(k): v for k, v in json.load(open(out_path)).items()} if os.path.exists(out_path) else {}

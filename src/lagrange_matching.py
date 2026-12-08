@@ -1,19 +1,4 @@
-"""
-Relaksim Lagrangian per Matching I / II (problem caktimi me tre indekse).
 
-Kufizimi "çdo D perdoret me se shumti 1 here" hiqet dhe futet ne objektiv me shumezues
-lambda_d >= 0:
-    L(lambda) = max_{matching E-L}  sum (w_t - lambda_{d_t}) x_t  +  sum_d lambda_d
-Per lambda te dhene, kjo eshte nje MATCHING BIPARTIT me peshe maksimale (E kunder L),
-qe zgjidhet saktesisht dhe shpejt (scipy min_weight_full_bipartite_matching).
-  - L(lambda) eshte KUFI I SIPERM per optimumin
-  - lambda perditesohet me metoden e subgradientit (hapi Polyak)
-  - nga çdo zgjidhje e relaksuar nderto nje zgjidhje te vlefshme (riparim greedy i
-    konflikteve ne D) -> kandidate te reja, ne nje zone tjeter te hapesires se zgjidhjeve
-Ne fund zgjidhja me e mire lemohet me SA / LNS.
-
-  python src/lagrange_matching.py data/matching-i.txt /tmp/lag1.json --problem matching-i --iters 600
-"""
 import argparse
 import json
 import os
@@ -49,7 +34,7 @@ def main():
     order_w = np.argsort(-w)
 
     def repair(sel):
-        """Nga transferet e zgjedhura (me konflikte ne R) nderto zgjidhje te vlefshme + greedy."""
+        
         x = np.zeros(len(w), int)
         uA = np.zeros(A.max() + 1, bool); uB = np.zeros(B.max() + 1, bool); uR = np.zeros(nR, bool)
         for t in sel[np.argsort(-w[sel])]:

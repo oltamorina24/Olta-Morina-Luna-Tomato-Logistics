@@ -1,46 +1,36 @@
-"""
-Dinamika BCP (Bi-Circular Problem: Toka + Hena + Dielli) dhe vleresuesi lokal
-per problemin "Trajectory Matching" te SPOC-4 Luna Tomato Logistics.
 
-KUJDES: Kodi zyrtar i vleresimit (UDP) nuk eshte ne GitHub; ky eshte rindertim
-sipas pershkrimit te sfides. Supozimet jane te shenuara me "SUPOZIM".
-Para dorezimit, kontrollo me UDP zyrtar (shih check_official.py).
-"""
 import math
 
 import numpy as np
 from numba import njit
 from scipy.integrate import solve_ivp
 
-# ---- Parametrat (njesi pa dimension) ----
-# Vlerat si ne kodin ZYRTAR (udp): mu = MU_MOON/(MU_MOON+MU_EARTH), mu_s = MU_SUN/(MU_MOON+MU_EARTH)
+
 MU_EARTH_SI = 398600435507000.0
 MU_MOON_SI = 4902800118000.0
 MU_SUN_SI = 1.32712440041279419e20
 MU = MU_MOON_SI / (MU_MOON_SI + MU_EARTH_SI)
-MU_S = MU_SUN_SI / (MU_MOON_SI + MU_EARTH_SI)   # (README thote 3.329e5, por kodi zyrtar perdor kete)
+MU_S = MU_SUN_SI / (MU_MOON_SI + MU_EARTH_SI)   
 RHO_S = 3.88811143e2
 OM_S = -9.25195985e-01
 
-L_UNIT = 3.84405000e8      # m
-T_UNIT = 3.7567696752e5    # s
-V_UNIT = L_UNIT / T_UNIT   # m/s
-DAY = 86400.0 / T_UNIT     # 1 dite ne njesi pa dimension
+L_UNIT = 3.84405000e8      
+T_UNIT = 3.7567696752e5    
+V_UNIT = L_UNIT / T_UNIT   
+DAY = 86400.0 / T_UNIT    
 
 M_WET, M_DRY, ISP, G0 = 5000.0, 500.0, 311.0, 9.80665
 HORIZON_DAYS = 200.0
 
-# KUJDES: kodi zyrtar i llogarit elementet (a,e,i) ne SI me MU_EARTH / MU_MOON reale,
-# qe NUK jane te njejta me (1-mu) dhe mu ne njesite pa dimension (T nuk eshte konsistent).
-# Prandaj per elementet perdorim parametrat "ekuivalente":
+
 MU_E = MU_EARTH_SI * T_UNIT ** 2 / L_UNIT ** 3
 MU_M = MU_MOON_SI * T_UNIT ** 2 / L_UNIT ** 3
 R_EARTH_POS = np.array([-MU, 0.0, 0.0])
 R_MOON_POS = np.array([1.0 - MU, 0.0, 0.0])
-R_EARTH = (6378137.0 + 99000.0) / L_UNIT   # si ne kodin zyrtar
+R_EARTH = (6378137.0 + 99000.0) / L_UNIT   
 R_MOON = (1737400.0 + 30000.0) / L_UNIT
 
-# Elementet Kepleriane llogariten me shpejtesi INERCIALE (v + w x r), si ne kodin zyrtar.
+
 INERTIAL_ELEMENTS = True
 
 RTOL = 1e-13
@@ -125,10 +115,7 @@ def kep2cart(a, e, i, raan, argp, nu, mu):
 
 
 def closest_orbit_velocity(r, v_ref, a, e, i, mu, slack=1e-14):
-    """
-    Ne poziten r, gjen shpejtesine v (te gjitha zgjidhjet) qe jep orbiten me (a,e,i)
-    dhe kthen ate me te aferten me v_ref. Kthen (v, |v-v_ref|) ose (None, inf).
-    """
+  
     rn = np.linalg.norm(r)
     s2 = mu * (2.0 / rn - 1.0 / a)
     H = math.sqrt(mu * a * (1 - e * e))
