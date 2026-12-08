@@ -1,7 +1,4 @@
-"""
-Zevendesim minimal per pykep (vetem ato qe perdor UDP zyrtar), per rastin kur
-pykep nuk instalohet me pip. Nese ke pykep te instaluar, UDP perdor ate.
-"""
+
 import math
 import numpy as np
 

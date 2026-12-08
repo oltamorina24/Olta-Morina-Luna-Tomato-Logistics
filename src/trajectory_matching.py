@@ -1,18 +1,4 @@
-"""
-Hapi 2 i Trajectory Matching: zgjedh treshet (E, L, D) dhe nderton transferet.
 
-  python src/trajectory_matching.py --problem <id-e-problemit> --workers 4
-
-1. Vleresim i shpejte i DV(e,l) = DV0(e) + DV2_analitik(v_inf(e), L) + rezerve,
-   duke perdorur data/legs.json (nga legs.py).
-2. Pesha e treshes:  w(e,l,d) = min( m(DV(e,l)),  (200 - dT_e) * c_ld ).
-3. 3D-matching me "alternating assignment": fiksojme dy dimensione si çifte dhe
-   zgjidhim problemin e caktimit (Hungarian / linear_sum_assignment) per te tretin;
-   perserisim derisa s'ka permiresim, me disa rinisje te rastesishme.
-4. Per treshet e zgjedhura ndertohen trajektoret e verteta (design.target_pair),
-   pastaj ri-caktohen destinacionet D me masat e verteta.
-5. Vleresim i plote (propagim perpara) dhe shkrim i submission JSON.
-"""
 import argparse
 import json
 import math
@@ -43,10 +29,7 @@ def lsa_max(W):
 
 
 def alternating_3dm(M, dT, C, rng, iters=30):
-    """
-    M[e,l] masa e transferit, dT[e] kohezgjatja (dite), C[l,d] kapaciteti (kg/dite).
-    Kthen perm: l_of_e[e], d_of_e[e] dhe vleren totale.
-    """
+  
     nE, nL = M.shape
     nD = C.shape[1]
     capfac = (bcp.HORIZON_DAYS - dT)[:, None]  # (nE,1)
@@ -130,8 +113,7 @@ def main():
         for b, l in enumerate(lids):
             DV[a, b] = leg["k"] + design.estimate_dv2(leg["vinf"], moon[l]) + margin
     M = mass_from_dv(DV)
-    # Kombinimet ku inklinimi i L nuk arrihet me DV1 te vogel (p.sh. E polare -> L ekuatoriale)
-    # i ndalojme: kerkojne ndryshim te madh te planit.
+
     for a, e in enumerate(eids):
         if "dec" not in legs[e]:
             legs[e]["dec"] = design.asymptote_dec(earth[e], legs[e])
@@ -156,7 +138,7 @@ def main():
         l_of, d_of, val = best
         print(f"[raundi {rnd}] vlera e vleresuar: {val:.1f} kg  ({time.time()-t:.1f}s)")
 
-        # --- 2. ndertimi i trajektoreve per çiftet e zgjedhura ---
+   
         sel = []
         for a in range(len(eids)):
             m = M[a, l_of[a]]
@@ -185,7 +167,7 @@ def main():
         if n_fail == 0:
             break
 
-    # --- 3. ri-caktimi final i D me masat e verteta ---
+   
     pairs = [(a, l_of[a]) for a in sel if cache[(eids[a], lids[l_of[a]])][0] is not None]
     mvec = np.array([M[a, b] for a, b in pairs])
     W = np.minimum(mvec[:, None], (200 - dT[[a for a, _ in pairs]])[:, None] * C[[b for _, b in pairs], :])
@@ -204,7 +186,7 @@ def main():
         k += 1
     print(f"Transfere te zgjedhura: {k}")
 
-    # --- 4. vleresim i plote (si vleresuesi zyrtar) ---
+  
     score = bcp.evaluate_vector(x.ravel(), earth, moon, ltl, verbose=False)
     print(f"REZULTATI (vleresues lokal): {score:.2f} kg  -> ne leaderboard {-score:.2f}")
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)

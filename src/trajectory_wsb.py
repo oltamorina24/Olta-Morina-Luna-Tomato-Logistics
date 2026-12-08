@@ -1,16 +1,4 @@
-"""
-Trajectory Matching, versioni 2: kombinon transferet DIREKTE (~4.5 dite) dhe ato
-me ndihmen e DIELLIT (~90-135 dite, DV me i vogel).
 
-Per çdo tresh (e,l,d) pesha = max( min(m_direkt, (200-dT_d) c_ld), min(m_diell, (200-dT_w) c_ld) ).
-3D-matching me caktim te alternuar (Hungarian), pastaj ndertimi i trajektoreve:
-  - direkt: design.target_pair
-  - Dielli: wsb.refine_pair -> wsb.target_pair -> exact.exactify (heyoka, si kodi zyrtar)
-Ne fund: kontroll me kodin zyrtar.
-
-  python src/trajectory_wsb.py --problem trajectory-matching --workers 4
-Kerkon: data/legs.json (legs.py) dhe data/wsb_legs.json (wsb_legs.py).
-"""
 import argparse
 import json
 import math
@@ -41,7 +29,7 @@ def lsa_max(W):
 
 
 class Model:
-    """Dy opsione per çdo çift (e,l): direkt (Md, Td) dhe Dielli (Mw, Tw)."""
+   
 
     def __init__(self, Md, Td, Mw, Tw, C):
         self.Md, self.Td, self.Mw, self.Tw, self.C = Md, Td, Mw, Tw, C

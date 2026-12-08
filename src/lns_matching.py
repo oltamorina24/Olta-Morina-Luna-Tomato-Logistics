@@ -1,17 +1,4 @@
-"""
-Large Neighborhood Search (LNS) me CP-SAT per Matching I / II.
-Perdoret pas SA, kur SA nuk permireson me.
 
-Ne çdo iteracion:
-  1. zgjidhet nje "lagje": ~K transfere te zgjedhura qe jane afer njeri-tjetrit
-     (ndajne elemente e/l/d me transfere te perbashketa)
-  2. keto hiqen nga zgjidhja; te gjitha tjerat mbeten fikse
-  3. CP-SAT zgjidh SAKTESISHT nenproblemin: cilet transfere (qe s'bien ndesh me pjesen fikse)
-     te shtohen per te maksimizuar peshen
-  4. nese pesha rritet, pranohet (zgjidhja s'mund te perkeqesohet kurre)
-
-  python src/lns_matching.py data/matching-i.txt submissions/matching-i.json --problem matching-i --warm submissions/matching-i.json --minutes 30
-"""
 import argparse
 import json
 import os

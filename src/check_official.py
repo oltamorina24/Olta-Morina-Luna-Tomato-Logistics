@@ -1,16 +1,4 @@
-"""
-Kontroll me kodin ZYRTAR te vleresimit (UDP) te ESA-s.
 
-1. Ne faqen e problemit ne https://optimise.esa.int (pasi te kyçesh) shkarko skedarin
-   Python te problemit (UDP) dhe ruaje ne kete dosje si:  official/udp_ltl.py
-   (dhe skedaret e te dhenave qe ai kerkon, ne te njejten dosje).
-2. Ekzekuto:
-     python src/check_official.py submissions/matching-i.json
-     python src/check_official.py submissions/trajectory.json
-
-Skripti kerkon ne udp_ltl.py nje klase me metoden fitness(x) dhe e therret.
-Fitness negative = e mire (PyGMO minimizon). 0 = zgjidhje e pavlefshme.
-"""
 import importlib.util
 import inspect
 import json

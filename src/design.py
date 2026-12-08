@@ -1,17 +1,4 @@
-"""
-Ndertimi i transfereve Toke -> Hene ne dinamiken BCP (3 impulse).
 
-Ideja (e shpejte dhe e sakte):
-  1. NISJA: anija fillon ne PERIGJEUN e orbites se Tokes E (gjendje e sakte me a,e,i).
-     DV0 = impuls tangjencial (rrit shpejtesine) -> orbite transferi drejt Henes.
-     Parametrat (RAAN, k=madhesia e DV0) zgjidhen qe trajektorja te kaloje prane Henes.
-     Kjo pjese varet VETEM nga orbita E, prandaj llogaritet nje here per çdo E.
-  2. KORRIGJIMI: pas T1 (~1 dite) jepet nje impuls i vogel DV1 (Newton) qe:
-        - periluna (afrimi me i madh me Henen) = periapsidi i orbites L
-        - inklinimi i orbites hiperbolike rreth Henes = i_L
-  3. MBERRITJA: ne perilune llogaritet analitikisht DV2 qe e fut anijen saktesisht
-     ne orbiten L (a,e,i).
-"""
 import math
 
 import numpy as np
@@ -19,8 +6,8 @@ from scipy.optimize import minimize, minimize_scalar
 
 import bcp
 
-T_MAX_DAYS = 9.0      # kohezgjatja maksimale e kerkimit te perilunes
-T1_DAYS = 1.0         # koha e impulsit te korrigjimit
+T_MAX_DAYS = 9.0      
+T1_DAYS = 1.0         
 
 
 # ---------------- Pjesa e nisjes (vetem nga orbita E) ----------------
@@ -111,7 +98,7 @@ def arrival_residual(s1, t1, dv1, l_orbit, r_target, t_guess, radius_only=False)
     hn = h / np.linalg.norm(h)
     il = l_orbit[2]
     if il < 1e-2 or il > math.pi - 1e-2:
-        # inklinim afer 0 ose pi: synojme drejtpersedrejti vektorin h
+        
         sgn = 1.0 if il < 1 else -1.0
         return np.array([dmin - r_target, hn[0], hn[1]]), st, tp
     inc = math.acos(max(-1, min(1, hn[2])))
@@ -150,10 +137,10 @@ def target_pair(e_orbit, l_orbit, leg, t0=0.0, iters=20, radius_only=False):
         dv1 = dv1 + step
     if not ok:
         if not radius_only:
-            # rezerve: synojme vetem rrezen; DV2 e ben ndryshimin e planit (me shtrenjte, por e vlefshme)
+           
             return target_pair(e_orbit, l_orbit, leg, t0, iters, radius_only=True)
         return None, math.inf
-    # DV2 analitik
+    
     r, v = bcp.to_rel(st, bcp.R_MOON_POS)
     vt, _ = bcp.closest_orbit_velocity(r, v, a, e, i, bcp.MU_M, slack=1e-9)
     if vt is None:
@@ -191,11 +178,7 @@ def asymptote_dec(e_orbit, leg):
 
 
 def target_pair_dv0(e_orbit, l_orbit, leg, t0=0.0, iters=40):
-    """
-    Si target_pair, por korrigjimi behet me ndryshim te vogel te DV0 (ne nisje),
-    jo me DV1. Komponentet pingule te korrigjimit jane pothuajse 'falas'
-    (|DV0+d| ~ |DV0| + d_paralel), prandaj DV totale zvogelohet.
-    """
+  
     a, e, i = l_orbit
     rp, ra = a * (1 - e), a * (1 + e)
     r_target = rp + min(0.25 * (ra - rp), 1e-9)
@@ -224,7 +207,7 @@ def target_pair_dv0(e_orbit, l_orbit, leg, t0=0.0, iters=40):
             J[:, j] = (fj - f) / hstep
         # zgjidhja me norme minimale, por me peshe me te madhe per drejtimin paralel
         u = dv0 / np.linalg.norm(dv0)
-        P = np.eye(3) + 30.0 * np.outer(u, u)   # penalizon ndryshimin e madhesise
+        P = np.eye(3) + 30.0 * np.outer(u, u)   
         Pi = np.linalg.inv(P)
         Jp = J @ Pi
         step = -Pi @ np.linalg.pinv(Jp) @ f

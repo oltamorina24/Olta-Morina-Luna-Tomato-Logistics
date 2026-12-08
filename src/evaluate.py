@@ -1,10 +1,4 @@
-"""
-Vleresuesi lokal per te tre problemet.
 
-  python src/evaluate.py submissions/matching-i.json  --instance data/matching-i.txt
-  python src/evaluate.py submissions/matching-ii.json --instance data/matching-ii.txt
-  python src/evaluate.py submissions/trajectory.json  --trajectory [--verbose]
-"""
 import argparse
 import json
 import os

@@ -1,21 +1,4 @@
-"""
-Iterated Local Search me "ejection chains" te gjata (si shtigjet augmentuese te matching-ut 2D).
 
-Pse: LNS me CP-SAT provon optimalitetin brenda lagjeve lokale (~4000 skaje), por permiresimet e
-mbetura kerkojne zinxhire te gjata qe pershkojne gjithe grafin. Ketu zinxhiri me i mire gjendet
-me programim dinamik (Bellman-Ford me shtresa) ne kohe lineare:
-
-  hiq b0 (ose shto a qe bie ndesh vetem me b0)  ->  shto c1 qe perdor nje element te liruar dhe
-  bie ndesh vetem me d1  ->  hiq d1  ->  shto c2 ...  ->  shto c_k qe nuk bie ndesh me asgje.
-
-  fitimi = w(a) - w(b0) + w(c1) - w(d1) + ... + w(c_k)
-
-Kur nuk ka me zinxhir pozitiv: perturbim (disa futje te rastesishme) + perseri zinxhire;
-pranojme zgjidhjen e re nese nuk eshte me shume se `tol` me e keqe (ILS).
-
-  python src/chain_ils.py data/matching-ii.txt submissions/matching-ii.json --problem matching-ii \
-      --warm submissions/matching-ii.json --minutes 60
-"""
 import argparse
 import json
 import os
@@ -146,7 +129,7 @@ def best_chain(NODES, W, ptr, idx, own, sel, ban, it, K, prune):
 
 @njit(cache=True)
 def apply_chain(ins, rem, NODES, W, own, sel):
-    """Zbaton: hiq rem[0], shto ins[0]; per i>=1: hiq rem[i], shto ins[i]; shto ins[-1]. Kthen delta ose None."""
+   
     K = rem.shape[0]
     done_rem = np.zeros(K, np.int64)
     done_ins = np.zeros(K + 1, np.int64)

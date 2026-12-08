@@ -1,11 +1,4 @@
-"""
-Kembe me flyby te Henes per shume orbita E me "continuation":
-per çdo E marrim si fare zgjidhjen e E-se fqinje (orbite e ngjashme) qe eshte zgjidhur me pare,
-bejme nje kerkim te vogel lokal (raan x apo x faza e Diellit) dhe Nelder-Mead.
-Rezultati ruhet ne data/flyby_legs.json (vazhdon nga aty ku mbeti).
 
-  python src/flyby_chain.py --seeds /tmp/fb_seed.json --out data/flyby_legs.json --workers 3 --ids 280 281 ...
-"""
 import argparse
 import json
 import math

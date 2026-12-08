@@ -1,10 +1,4 @@
-"""
-Hapi 3 (opsional) i Trajectory Matching: lemim i zgjidhjes.
-Per çdo transfer provon disa kohe per impulsin e korrigjimit DV1 (T1) dhe mban
-variantin me DV me te vogel; pastaj ri-cakton destinacionet D me Hungarian.
 
-  python src/polish_trajectory.py submissions/trajectory.json --workers 4
-"""
 import argparse
 import json
 import os

@@ -1,12 +1,4 @@
-"""
-Modeli GLOBAL ILP me CP-SAT per Matching I / II, i nisur nga zgjidhja me e mire (hint).
-Ndryshe nga LNS (qe optimizon nje rajon te vogel), ketu CP-SAT sheh te gjithe problemin:
-  max sum w_i x_i   s.t.  AtMostOne per çdo e, l, d
-Shton gjithashtu kufizimin  sum w_i x_i >= vlera_aktuale  (kerkon vetem zgjidhje me te mira)
-dhe ruan çdo zgjidhje me te mire qe gjen (callback), qe te mos humbase asgje.
 
-  python src/cpsat_global.py data/matching-i.txt submissions/matching-i.json --problem matching-i --warm submissions/matching-i.json --minutes 45 --workers 4
-"""
 import argparse
 import json
 import os

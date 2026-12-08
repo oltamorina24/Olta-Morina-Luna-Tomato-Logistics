@@ -1,17 +1,4 @@
-"""
-Transfere me energji te ulet (te ndihmuara nga Dielli, "Weak Stability Boundary").
 
-Ideja: nga perigjeu i orbites E, nje DV0 tangjencial e çon anijen deri ne ~1.2-1.6 milion km.
-Atje graviteti i Diellit e ngre perigjeun deri ne distancen e Henes; anija kthehet dhe
-takon Henen me shpejtesi relative shume te ulet (v_inf ~ 0-300 m/s), pra DV2 eshte i vogel.
-Zgjat ~70-120 dite, por kursen ~50-150 m/s per transfer.
-
-Parametrat e kembes: (raan, argp, t0, apo)  ->  propagim perpara ne BCP.
-  - per nje E te pare: kerkim ne rrjete + Nelder-Mead
-  - per E te tjera: "continuation" (nisemi nga zgjidhja e fqinjit me inklinim te ngjashem)
-Pastaj per çdo çift (E, L): DV1 disa dite para mberritjes (Newton) per perilunen dhe
-inklinimin e sakte, dhe DV2 analitik (si te transferet direkte).
-"""
 import math
 
 import numpy as np
@@ -38,7 +25,7 @@ def start_state(e_orbit, raan, argp, apo):
 
 
 def encounter(sol, t0):
-    """Afrimi me i madh me Henen ne dritaren [T_MIN, T_MAX]. Kthen (t, d, energjia_relative, perplasje)."""
+    
     ts = np.linspace(t0 + T_MIN_DAYS * bcp.DAY, sol.t[-1], 6000)
     ys = sol.sol(ts)
     d = np.sqrt((ys[0] - 1 + bcp.MU) ** 2 + ys[1] ** 2 + ys[2] ** 2)
@@ -169,7 +156,7 @@ def target_pair(e_orbit, l_orbit, leg, t_corr_days=(6.0, 3.0, 10.0), iters=25):
 
 
 def pair_cost(p, e_orbit, l_orbit, w_inc=0.25):
-    """Kosto e kembes e pershtatur per nje orbite L konkrete (perilune + inklinim)."""
+    
     r = leg_eval(p, e_orbit)
     if r is None or r["hit"]:
         return 10.0

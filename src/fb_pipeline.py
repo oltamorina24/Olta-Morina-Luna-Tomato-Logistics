@@ -1,16 +1,4 @@
-"""
-Integrimi i kembeve me flyby ne trajektoret finale.
 
-  prepare: krijon data/wsb_legs_fb.json (kemba flyby aty ku eshte me e lire) dhe nje cache te kombinuar
-           per trajectory_wsb.py (pa ndertimet e vjetra 'w' per E-te qe kane flyby).
-  collect: pas trajectory_wsb.py, ruan ndertimet e reja flyby ne --fb-builds.
-  final:   cache final = cache i vjeter + ndertimet flyby (merret me i miri per çdo çift).
-
-  python src/fb_pipeline.py prepare --old /tmp/tc_old.pkl --fb-builds /tmp/tc_fbb.pkl --combined /tmp/tc_comb.pkl
-  python src/trajectory_wsb.py --cache /tmp/tc_comb.pkl --wsb-legs data/wsb_legs_fb.json --rounds 2 --no-official
-  python src/fb_pipeline.py collect --old /tmp/tc_old.pkl --combined /tmp/tc_comb.pkl --fb-builds /tmp/tc_fbb.pkl
-  python src/fb_pipeline.py final --old /tmp/tc_old.pkl --fb-builds /tmp/tc_fbb.pkl --out /tmp/tc_final.pkl
-"""
 import argparse
 import json
 import math
@@ -35,7 +23,7 @@ def leg_cost(l):
 def fb_set():
     wl = json.load(open(os.path.join(DATA, "wsb_legs.json")))
     fl = json.load(open(FB_LEGS)) if os.path.exists(FB_LEGS) else {}
-    seeds = os.path.join(DATA, "flyby_seeds.json")   # farat nga kerkimi i plote (flyby.py)
+    seeds = os.path.join(DATA, "flyby_seeds.json")   
     if os.path.exists(seeds):
         for k, v in json.load(open(seeds)).items():
             fl.setdefault(k, v)

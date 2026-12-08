@@ -1,11 +1,4 @@
-"""
-Perzgjedhja finale per Trajectory Matching nga trajektoret e ndertuara (cache).
-  1. çdo trajektore kontrollohet VEÇMAS me kodin zyrtar (heyoka); te pavlefshmet hidhen
-  2. 3D-matching vetem mbi trajektoret e vlefshme (Hungarian i alternuar)
-  3. kontroll zyrtar i vektorit te plote
 
-  python src/final_select.py --cache data/traj_cache.pkl --out submissions/trajectory.json
-"""
 import argparse
 import json
 import os
